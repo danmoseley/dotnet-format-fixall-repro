@@ -1,0 +1,21 @@
+using System.Text.RegularExpressions;
+
+var c = new C();
+Console.WriteLine(c.A("hello"));
+Console.WriteLine(c.B("world"));
+Console.WriteLine(c.D("test"));
+Console.WriteLine(c.E("123"));
+Console.WriteLine(c.F("abc"));
+
+class C
+{
+    public bool A(string s) => new Regex("aaa").IsMatch(s);
+
+    public bool B(string s) => new Regex("bbb").IsMatch(s);
+
+    public string D(string s) => new Regex("ccc").Replace(s, "x");
+
+    public string E(string s) => new Regex("ddd").Replace(s, "y");
+
+    public bool F(string s) => new Regex("eee").IsMatch(s);
+}
